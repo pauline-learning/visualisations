@@ -1,0 +1,46 @@
+/* Opening the index means going back, so slide the other way. See base.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: slide-back;
+  }
+}
+
+.vis-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vis-card {
+  display: block;
+  block-size: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.vis-card:hover,
+.vis-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.vis-card h2 {
+  margin-block: 0 6px;
+  margin-inline: 0;
+  font-size: 1.15rem;
+}
+
+.vis-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

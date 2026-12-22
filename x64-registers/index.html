@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>"
+    />
+    <title>x64 registers</title>
+    <link rel="stylesheet" href="../src/base.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <a class="back-link" href="%BASE_URL%">← All visualisations</a>
+      <h1>x64 registers</h1>
+      <p class="lead">
+        Each general-purpose register is 64 bits wide. Its smaller names refer
+        to its lower bits.
+      </p>
+
+      <div class="layout">
+        <section class="scheme" aria-label="Register scheme">
+          <div class="picker" id="picker"></div>
+
+          <div class="value-row">
+            <label for="value">Value of <span id="value-name" translate="no">RAX</span></label>
+            <input
+              id="value"
+              class="value-input"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="random">Random</button>
+            <button type="button" id="zero">Zero</button>
+          </div>
+
+          <div class="diagram" id="diagram"></div>
+        </section>
+
+        <aside class="explanation" id="explanation" aria-live="polite"></aside>
+      </div>
+    </main>
+  </body>
+</html>
