@@ -5,7 +5,9 @@
   --text: #1d1d1f;
   --muted: #6b6b70;
   --border: #e2e2e0;
-  --accent: #2f6fe4;
+  --accent: #2764d6;
+  --on-color: #ffffff;
+  --error: #c92a2a;
   --radius: 10px;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   font-family:
@@ -27,6 +29,8 @@
     --muted: #9a9aa2;
     --border: #34343a;
     --accent: #6c9cff;
+    --on-color: #161618;
+    --error: #ff7b7b;
   }
 }
 

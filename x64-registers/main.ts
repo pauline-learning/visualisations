@@ -458,14 +458,14 @@ function renderExplanation(): void {
     explanation.innerHTML =
       sel.gap === 'upper32'
         ? `
-      <div class="exp-head"><span class="exp-name">Bits 63–32</span><span class="exp-badge">no name</span></div>
+      <div class="exp-head"><h2 class="exp-name">Bits 63–32</h2><span class="exp-badge">no name</span></div>
       <p class="exp-summary">The upper half of ${R} has no name, so no instruction can read or write it on its own.</p>
       <dl class="exp-value"><dt>Current value</dt><dd><code>${hex(bitsOf(v, 63, 32), 32)}</code></dd></dl>
       <h3>How to get at it</h3>
       <p>Shift it down: <code>shr ${reg.id}, 32</code> moves bits 63–32 into ${upper(reg.names.r32)}. That destroys the lower half, so copy the register first if you still need it.</p>
       <p>Any write to ${upper(reg.names.r32)} sets these bits to zero.</p>`
         : `
-      <div class="exp-head"><span class="exp-name">Bits 15–8</span><span class="exp-badge">no name</span></div>
+      <div class="exp-head"><h2 class="exp-name">Bits 15–8</h2><span class="exp-badge">no name</span></div>
       <p class="exp-summary">${R} has no register name for its second byte.</p>
       <dl class="exp-value"><dt>Current value</dt><dd><code>${hex(bitsOf(v, 15, 8), 8)}</code></dd></dl>
       <h3>Why</h3>
@@ -483,7 +483,7 @@ function renderExplanation(): void {
 
   explanation.innerHTML = `
     <div class="exp-head">
-      <code class="exp-name">${name}</code>
+      <h2 class="exp-name"><code>${name}</code></h2>
       <span class="exp-badge exp-badge--${part}">${bits}-bit · bits ${hi}–${lo}</span>
     </div>
     <p class="exp-summary">${partSummary(reg, part)}</p>

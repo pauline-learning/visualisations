@@ -1,9 +1,9 @@
 :root {
-  --c64: #3b6fd8;
-  --c32: #1f9a8a;
-  --c16: #c98a12;
-  --c8h: #c2477a;
-  --c8l: #8a55d1;
+  --c64: #3063cc;
+  --c32: #177a6d;
+  --c16: #966200;
+  --c8h: #b83b6f;
+  --c8l: #7f49c8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -89,7 +89,7 @@ button {
 .picker-button[aria-pressed='true'] {
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-color);
 }
 
 /* ---- Value ---- */
@@ -118,12 +118,17 @@ button {
   font: 0.95rem var(--mono);
 }
 
+.exp-try input::placeholder {
+  color: var(--muted);
+  opacity: 1; /* Firefox fades placeholders by default */
+}
+
 .value-input {
   inline-size: 24ch;
 }
 
 .value-input.is-invalid {
-  border-color: #d33;
+  border-color: var(--error);
 }
 
 /* ---- Diagram ---- */
@@ -193,12 +198,13 @@ button {
 .seg:hover,
 .seg:focus-visible {
   background: color-mix(in srgb, var(--c) 28%, transparent);
+  color: var(--text);
   outline: none;
 }
 
 .seg.is-selected {
   background: var(--c);
-  color: #fff;
+  color: var(--on-color);
 }
 
 .seg-name {
@@ -209,7 +215,6 @@ button {
 .seg-value {
   font: 0.72rem var(--mono);
   white-space: nowrap;
-  opacity: 0.85;
 }
 
 .bit {
@@ -233,10 +238,12 @@ button {
 }
 
 .bit--hover {
+  color: var(--text);
   background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .bit--selected {
+  color: var(--text);
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
@@ -281,8 +288,13 @@ button {
 }
 
 .exp-name {
+  margin: 0;
   font-size: 1.6rem;
   font-weight: 700;
+}
+
+.exp-name code {
+  font-size: inherit;
 }
 
 .exp-badge {
@@ -291,7 +303,8 @@ button {
   padding-inline: 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--c) 18%, transparent);
-  color: var(--c);
+  /* Mixed with the text colour to stay readable on the tint */
+  color: color-mix(in srgb, var(--c) 60%, var(--text));
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -348,7 +361,7 @@ button {
 
 .exp-error {
   margin-block-start: 6px !important;
-  color: #d33;
+  color: var(--error);
 }
 
 .exp-result {
