@@ -1,0 +1,287 @@
+/* One colour per flag, also used to mark the bits it comes from */
+:root {
+  --zf: var(--c64);
+  --cf: var(--c16);
+  --sf: var(--c32);
+  --of: var(--c8h);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.picker-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- Operands ---- */
+
+.operands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-block-end: 16px;
+}
+
+.operand {
+  inline-size: 24ch;
+  max-inline-size: 100%;
+}
+
+.operand label {
+  display: block;
+  margin-block-end: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.operand .value-input {
+  inline-size: 100%;
+}
+
+.operand-note {
+  margin-block: 4px 0;
+  margin-inline: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.operand-note.is-error {
+  color: var(--error);
+}
+
+.instruction {
+  margin-block: 24px 12px;
+  margin-inline: 0;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--border);
+  font: 700 1.4rem var(--mono);
+}
+
+/* ---- Bits ---- */
+
+.bits {
+  display: grid;
+  gap: 14px;
+}
+
+.bits-line {
+  display: grid;
+  grid-template-columns: 58px repeat(calc(var(--bits) + 1), minmax(0, 28px));
+  align-items: center;
+  font: 0.9rem var(--mono);
+}
+
+.bits-range {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.bits-label {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.bits-label--carry {
+  color: var(--muted);
+}
+
+.bits-cell {
+  display: grid;
+  place-items: center;
+  block-size: 26px;
+  color: var(--muted);
+}
+
+.bits-cell.is-on {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.bits-cell--carry {
+  font-size: 0.75rem;
+}
+
+.bits-cell--result {
+  border-block-start: 2px solid var(--border);
+}
+
+/* The same marks are used in the legend */
+.bits-cell--cf,
+.key--cf {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--cf) 18%, transparent);
+  box-shadow: inset 0 0 0 2px var(--cf);
+  color: var(--text);
+}
+
+.bits-cell--sf,
+.key--sf {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--sf) 18%, transparent);
+  box-shadow: inset 0 0 0 2px var(--sf);
+  color: var(--text);
+}
+
+.legend {
+  margin-block: 10px 0;
+  margin-inline: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.key {
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 12px;
+  vertical-align: -1px;
+}
+
+.key + .key,
+.key--sf:not(:first-child) {
+  margin-inline-start: 12px;
+}
+
+/* ---- lea ---- */
+
+.steps {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  font: 0.9rem var(--mono);
+}
+
+.steps dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.steps dt:last-of-type,
+.steps dd:last-of-type {
+  padding-block-start: 4px;
+  border-block-start: 2px solid var(--border);
+  font-weight: 700;
+}
+
+/* ---- Flags ---- */
+
+.flags-title {
+  margin-block: 24px 8px;
+  margin-inline: 0;
+  font-size: 0.95rem;
+}
+
+.flags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container (max-width: 480px) {
+  .flags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.flag, .reason { --c: var(--zf); }
+.flag--cf, .reason--cf { --c: var(--cf); }
+.flag--sf, .reason--sf { --c: var(--sf); }
+.flag--of, .reason--of { --c: var(--of); }
+
+.flag {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--c);
+  border-radius: 6px;
+}
+
+.flag-name {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.flag-name b {
+  color: var(--text);
+  font: 700 0.95rem var(--mono);
+}
+
+.flag-values {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flag-before,
+.flag-after {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 1rem var(--mono);
+}
+
+.flag-before {
+  border-style: dashed;
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--muted);
+}
+
+.flag-before:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.flag-after {
+  font-weight: 700;
+}
+
+.flag-after.is-on {
+  border-color: var(--c);
+  background: var(--c);
+  color: var(--on-color);
+}
+
+.flags-hint {
+  margin-block: 8px 0;
+  margin-inline: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ---- Explanation ---- */
+
+.exp-value + p {
+  margin-block-start: 10px;
+}
+
+.reasons {
+  margin: 0;
+}
+
+.reason {
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--c);
+  font: 700 0.9rem var(--mono);
+}
+
+.reasons dd {
+  margin-block: 2px 12px;
+  margin-inline: 13px 0;
+  overflow-wrap: anywhere;
+}
