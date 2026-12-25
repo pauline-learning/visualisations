@@ -133,6 +133,12 @@ code {
   padding-inline: 24px;
 }
 
+@media (max-width: 600px) {
+  .page {
+    padding-inline: 16px;
+  }
+}
+
 .back-link {
   display: inline-block;
   margin-block-end: 12px;

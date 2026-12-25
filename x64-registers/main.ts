@@ -287,14 +287,21 @@ function renderDiagram(): void {
   const stripLabel = el('span', { className: 'row-label row-label--bits', textContent: 'bits' });
   stripLabel.style.gridRow = '6';
   nodes.push(stripLabel);
+  // When there is little space, the strip wraps into 4 lines of 16 bits (see style.css), each with its own label.
+  for (let line = 0; line < 4; line++) {
+    const hi = 63 - line * 16;
+    const label = el('span', { className: 'row-label row-label--line', textContent: `${hi}–${hi - 15}` });
+    label.style.setProperty('--line', String(line));
+    nodes.push(label);
+  }
   for (let bit = 63; bit >= 0; bit--) {
     const on = (v >> BigInt(bit)) & 1n;
     const cell = el('span', { className: `bit${on ? ' bit--on' : ''}`, textContent: String(on), translate: false });
     if ((state.changed >> BigInt(bit)) & 1n) cell.classList.add('bit--changed');
     if (bit % 8 === 0 && bit !== 0) cell.classList.add('bit--byte-end');
     cell.dataset.bit = String(bit);
-    cell.style.gridColumn = gridColumn(bit, bit);
-    cell.style.gridRow = '6';
+    cell.style.setProperty('--line', String(Math.floor((63 - bit) / 16)));
+    cell.style.setProperty('--col', String((63 - bit) % 16));
     nodes.push(cell);
   }
 

@@ -37,6 +37,18 @@
   background: var(--surface);
 }
 
+@media (max-width: 600px) {
+  .scheme,
+  .explanation {
+    padding: 14px;
+  }
+}
+
+/* The diagram adapts to the width of this box, not of the screen */
+.scheme {
+  container-type: inline-size;
+}
+
 /* ---- Picker ---- */
 
 .picker {
@@ -150,7 +162,7 @@ button {
 }
 
 .ruler-label--end {
-  text-align: end;
+  justify-self: end;
 }
 
 .row-label {
@@ -217,7 +229,14 @@ button {
   white-space: nowrap;
 }
 
+.row-label--line {
+  display: none;
+}
+
+/* --line (0–3) and --col (0–15) say where the bit is, counting from bit 63 */
 .bit {
+  grid-row: 6;
+  grid-column: calc(2 + var(--line) * 16 + var(--col));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -255,6 +274,39 @@ button {
   from {
     background: #f5c542;
     color: #000;
+  }
+}
+
+/* Not enough room for 64 digits side by side: wrap them into 4 lines of 16 */
+@container (max-width: 560px) {
+  .diagram {
+    grid-template-columns: 44px repeat(64, minmax(0, 1fr));
+    grid-template-rows: 20px repeat(4, 52px) repeat(4, 26px);
+  }
+
+  .bit {
+    grid-row: calc(6 + var(--line));
+    grid-column: calc(2 + var(--col) * 4) / span 4;
+    font-size: 0.8rem;
+  }
+
+  .row-label--bits {
+    display: none;
+  }
+
+  .row-label--line {
+    display: block;
+    grid-row: calc(6 + var(--line));
+    white-space: nowrap;
+  }
+
+  .seg {
+    padding-inline: 0;
+  }
+
+  .seg--r8h .seg-value,
+  .seg--r8l .seg-value {
+    font-size: 0.64rem;
   }
 }
 
